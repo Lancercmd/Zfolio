@@ -18,9 +18,11 @@ import { TemplateRegistry } from './template/loader.js'
 const HERE = dirname(fileURLToPath(import.meta.url))
 const PROJECT_ROOT = resolve(HERE, '..')
 
-const HTTP_HOST = '0.0.0.0'
+// ZFOLIO_HOST: local deployment binds loopback via start_zfolio.bat;
+// Docker/compose keeps the 0.0.0.0 default so port mapping still works.
+const HTTP_HOST = process.env.ZFOLIO_HOST || '0.0.0.0'
 const HTTP_PORT = 8080
-const OPS_HOST = '0.0.0.0'
+const OPS_HOST = process.env.ZFOLIO_HOST || '0.0.0.0'
 const OPS_PORT = 9090
 const SHUTDOWN_GRACE_MS = 3000
 
